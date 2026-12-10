@@ -21,7 +21,7 @@ function Footer() {
           </a>
 
           <a
-            href="https://www.linkedin.com/"
+            href="https://www.linkedin.com/in/kenzy-yasser-032684407/"
             target="_blank"
             rel="noreferrer"
           >
