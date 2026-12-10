@@ -2,20 +2,27 @@
 function Skills() {
   const skillGroups = [
     {
-      title: 'Programming',
+      title: 'Programming Languages',
       skills: ['JavaScript', 'Python', 'C++'],
     },
     {
       title: 'Frontend Development',
-      skills: ['HTML', 'CSS', 'React'],
+      skills: ['HTML', 'CSS', 'React', 'Next.js', 'Tailwind CSS'],
     },
     {
-        title:'AI & Data',
-        skills:['Machine Learning Fundamentals', 'Generative AI', 'NumPy', 'Pandas']
+      title: 'AI & Data',
+      skills: [
+        'Machine Learning Fundamentals',
+        'Generative AI',
+        'RAG',
+        'Agentic AI',
+        'NumPy',
+        'Pandas',
+      ],
     },
     {
       title: 'Tools & Technologies',
-      skills: ['Git', 'GitHub', 'VS Code'],
+      skills: ['Git', 'GitHub', 'VS Code', 'AI SDK'],
     },
   ];
 
@@ -29,8 +36,8 @@ function Skills() {
         </h2>
 
         <p className="section-description">
-          Technologies and tools I'm learning and using
-          to build my skills as a developer.
+          Programming languages, technologies, and tools
+          I'm learning and using through projects and practice.
         </p>
       </div>
 

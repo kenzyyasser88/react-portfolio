@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 function Header({ isDark, onToggleTheme }) {
   return (
     <header className="header">
-      <Link to="/" className="logo">   
+      <Link to="/" className="logo">
         Kenzy yasser<span>.</span>
       </Link>
 
@@ -14,6 +14,8 @@ function Header({ isDark, onToggleTheme }) {
         <Link to="/projects">Projects</Link>
 
         <a href="/#skills">Skills</a>
+
+        <a href="/#certificates">Certificates</a>
 
         <a href="/#contact">Contact</a>
       </nav>

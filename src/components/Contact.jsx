@@ -10,6 +10,8 @@ function Contact() {
 
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -25,11 +27,13 @@ function Contact() {
     });
 
     setSubmitted(false);
+    setSubmitError('');
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
+    const form = event.currentTarget;
     const newErrors = {};
 
     if (!formData.name.trim()) {
@@ -48,7 +52,29 @@ function Contact() {
 
     setErrors(newErrors);
 
-    if (Object.keys(newErrors).length === 0) {
+    if (Object.keys(newErrors).length > 0) {
+      return;
+    }
+
+    setIsLoading(true);
+    setSubmitError('');
+
+    try {
+      const response = await fetch(
+        'https://formspree.io/f/xwlbvyvb',
+        {
+          method: 'POST',
+          body: new FormData(form),
+          headers: {
+            Accept: 'application/json',
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
       setSubmitted(true);
 
       setFormData({
@@ -56,6 +82,11 @@ function Contact() {
         email: '',
         message: '',
       });
+
+    } catch (error) {
+      setSubmitError('Something went wrong. Please try again.');
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -126,13 +157,23 @@ function Contact() {
           )}
         </div>
 
-        <button type="submit" className="primary-btn">
-          Send Message
+        <button
+          type="submit"
+          className="primary-btn"
+          disabled={isLoading}
+        >
+          {isLoading ? 'Sending...' : 'Send Message'}
         </button>
 
         {submitted && (
           <p className="success-message">
-            Your message has been validated successfully!
+            Your message has been sent successfully!
+          </p>
+        )}
+
+        {submitError && (
+          <p className="error-message" role="alert">
+            {submitError}
           </p>
         )}
       </form>

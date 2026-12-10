@@ -7,7 +7,7 @@ function Projects() {
       id: 1,
       title: 'Unstuck',
       description:
-        'A simple decision-making app that helps users organize their thoughts and make everyday decisions.',
+        'Designed and developed a decision-making web app that helps users organize their thoughts, explore their options, and work through everyday choices.',
       technologies: ['HTML', 'CSS', 'JavaScript'],
       category: 'Web Development',
     },
@@ -15,17 +15,21 @@ function Projects() {
       id: 2,
       title: 'Aura Beauty Center',
       description:
-        'An AI-powered beauty center assistant that helps users explore and discover suitable services.',
+        'Designed and developed an AI-powered chatbot for a beauty center, allowing users to explore available services and get assistance through a conversational experience.',
       technologies: ['React', 'Next.js', 'AI SDK'],
       category: 'AI & Web Development',
+      github: 'https://github.com/kenzyyasser88/beauty-center',
+      liveDemo: 'https://beauty-center-v8zl.vercel.app/',
     },
     {
       id: 3,
       title: 'NEFER',
       description:
-        'A jewelry landing page inspired by the elegance of Ancient Egypt and French design.',
+        'Designed and developed a jewelry landing page inspired by the visual elegance of Ancient Egypt and French design, creating a distinctive brand experience.',
       technologies: ['HTML', 'CSS', 'JavaScript'],
       category: 'Frontend Development',
+      github: 'https://github.com/kenzyyasser88/landing-page-project',
+      liveDemo: 'https://kenzyyasser88.github.io/landing-page-project/',
     },
   ]);
 
@@ -35,8 +39,8 @@ function Projects() {
         <p className="section-label">MY SELECTED WORK</p>
         <h2>Projects I've <span>Built</span></h2>
         <p className="section-description">
-          A collection of projects where I explore ideas,
-          learn new technologies, and turn concepts into reality.
+          A selection of projects that reflect my exploration
+          of web development, AI, and creative problem-solving.
         </p>
       </div>
 
@@ -63,6 +67,28 @@ function Projects() {
                   {technology}
                 </span>
               ))}
+            </div>
+
+            <div className="project-links">
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>
+              )}
+
+              {project.liveDemo && (
+                <a
+                  href={project.liveDemo}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Live Demo
+                </a>
+              )}
             </div>
           </article>
         ))}
